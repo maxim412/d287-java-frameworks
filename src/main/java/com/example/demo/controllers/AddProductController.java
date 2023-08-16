@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -25,12 +27,18 @@ import java.util.List;
  */
 @Controller
 public class AddProductController {
+
+    private Map<Integer, Integer> productQuantities = new HashMap<>();
+
     @Autowired
     private ApplicationContext context;
     private PartService partService;
     private List<Part> theParts;
     private static Product product1;
     private Product product;
+
+    @Autowired
+    private ProductService productService;
 
     @GetMapping("/showFormAddProduct")
     public String showFormAddPart(Model theModel) {
@@ -48,6 +56,27 @@ public class AddProductController {
         return "productForm";
     }
 
+
+    @PostMapping("/buyProduct")
+    public String buyProduct(@RequestParam Long productID, Model theModel) {
+        System.out.println("Buy Now button clicked for product ID: " + productID);
+        boolean purchaseSuccess = productService.buyProduct(productID);
+        if (purchaseSuccess) {
+            theModel.addAttribute("purchaseMessage", "Purchase successful!");
+        } else {
+            theModel.addAttribute("purchaseMessage", "Product out of stock!");
+        }
+        List<Product> products = productService.getAllProducts();
+        theModel.addAttribute("products", products);
+        return "index"; // Redirect back to the product list page
+    }
+
+
+    @GetMapping("/")
+    public String index(Model model) {
+        model.addAttribute("productQuantities", productQuantities);
+        return "index";
+    }
     @PostMapping("/showFormAddProduct")
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel) {
         theModel.addAttribute("product", product);

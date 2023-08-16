@@ -22,7 +22,7 @@ import java.util.Set;
 public class Product implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    long id;
+    Long id;
     String name;
     @Min(value = 0, message = "Price value must be positive")
     double price;
@@ -103,5 +103,10 @@ public class Product implements Serializable {
     @Override
     public int hashCode() {
         return (int) (id ^ (id >>> 32));
+    }
+
+
+    public void addPart(Part part) {
+        parts.add(part);
     }
 }

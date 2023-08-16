@@ -1,8 +1,6 @@
 package com.example.demo.service;
 
-import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
-import com.example.demo.repositories.PartRepository;
 import com.example.demo.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,7 +15,7 @@ import java.util.Optional;
  *
  */
 @Service
-public class ProductServiceImpl implements ProductService{
+public class ProductServiceImpl implements ProductService {
     private ProductRepository productRepository;
 
     @Autowired
@@ -33,15 +31,14 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public Product findById(int theId) {
-        Long theIdl=(long)theId;
+        Long theIdl = (long) theId;
         Optional<Product> result = productRepository.findById(theIdl);
 
         Product theProduct = null;
 
         if (result.isPresent()) {
             theProduct = result.get();
-        }
-        else {
+        } else {
             // we didn't find the product id
             throw new RuntimeException("Did not find part id - " + theId);
         }
@@ -57,13 +54,34 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public void deleteById(int theId) {
-        Long theIdl=(long)theId;
+        Long theIdl = (long) theId;
         productRepository.deleteById(theIdl);
     }
-    public List<Product> listAll(String keyword){
-        if(keyword !=null){
+
+    public List<Product> listAll(String keyword) {
+        if (keyword != null) {
             return productRepository.search(keyword);
         }
         return (List<Product>) productRepository.findAll();
+    }
+
+    @Override
+    public List<Product> getAllProducts() {
+        return (List<Product>) productRepository.findAll();
+    }
+
+    @Override
+    public boolean buyProduct(Long productID) {
+        // Retrieve the product by its ID
+        Optional<Product> optionalProduct = productRepository.findById(productID);
+        if (optionalProduct.isPresent()) {
+            Product product = optionalProduct.get();
+            if (product.getInv() > 0) {
+                product.setInv(product.getInv() - 1);
+                productRepository.save(product);
+                return true; // Purchase successful
+            }
+        }
+        return false; // Product not found or out of stock
     }
 }
