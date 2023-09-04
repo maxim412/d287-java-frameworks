@@ -20,9 +20,9 @@ public class AddInhousePartController{
     private ApplicationContext context;
 
     @GetMapping("/showFormAddInPart")
-    public String showFormAddInhousePart(Model theModel){
-        InhousePart inhousepart=new InhousePart();
-        theModel.addAttribute("inhousepart",inhousepart);
+    public String showFormAddInhousePart(Model theModel) {
+        InhousePart inhousepart = new InhousePart();
+        theModel.addAttribute("inhousepart", inhousepart);
         return "InhousePartForm";
     }
 
