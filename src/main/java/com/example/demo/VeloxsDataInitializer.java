@@ -52,11 +52,11 @@ public class VeloxsDataInitializer implements CommandLineRunner {
             Integer count = entry.getValue();
 
             if (count > 1) {
-                Part multiPackPart = new Part("Multi-pack " + partName, 200 * count, 999 * count);
+                Part multiPackPart = new Part("Multi-pack " + partName, 200 * count, 999 * count, 100,101);
                 partsSet.add(multiPackPart);
                 partRepository.save(multiPackPart);
             } else {
-                Part part = new Part(partName, 200, 999);
+                Part part = new Part(partName, 200, 999,100,101);
                 partsSet.add(part);
                 partRepository.save(part);
             }

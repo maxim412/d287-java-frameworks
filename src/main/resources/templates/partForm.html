@@ -18,6 +18,12 @@
     <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</p>
     <p><input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
     <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+    <p><input type="text" th:field="*{minInventory}" placeholder="Min Inventory" class="form-control mb-4 col-4" /></p>
+    <p th:if="${#fields.hasErrors('minInventory')}" th:errors="*{minInventory}" class="error">Min Inventory Error</p>
+
+    <p><input type="text" th:field="*{maxInventory}" placeholder="Max Inventory" class="form-control mb-4 col-4" /></p>
+    <p th:if="${#fields.hasErrors('maxInventory')}" th:errors="*{maxInventory}" class="error">Max Inventory Error</p>
+
 
     <!-- Add any additional fields specific to parts here -->
 
