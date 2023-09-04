@@ -26,19 +26,30 @@ public class AddInhousePartController{
         return "InhousePartForm";
     }
 
-    @PostMapping("/showFormAddInPart")
-    public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult theBindingResult, Model theModel){
-        theModel.addAttribute("inhousepart",part);
-        if(theBindingResult.hasErrors()){
-            return "InhousePartForm";
+    @PostMapping("/updateInhousePart") // Updated mapping
+    public String updateInhousePart(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult bindingResult, Model theModel) {
+        theModel.addAttribute("inhousepart", part);
+
+        // Check if the inventory is below the minimum
+        if (part.getInv() < part.getMinInventory()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory is below the minimum allowed.");
         }
-        else{
-        InhousePartService repo=context.getBean(InhousePartServiceImpl.class);
-        InhousePart ip=repo.findById((int)part.getId());
-        if(ip!=null)part.setProducts(ip.getProducts());
+
+        // Check if the inventory exceeds the maximum
+        if (part.getInv() > part.getMaxInventory()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
+        }
+
+        if (bindingResult.hasErrors()) {
+            return "InhousePartForm";
+        } else {
+            InhousePartService repo = context.getBean(InhousePartServiceImpl.class);
+            InhousePart ip = repo.findById((int) part.getId());
+            if (ip != null) {
+                part.setProducts(ip.getProducts());
+            }
             repo.save(part);
-
-        return "confirmationaddpart";}
+            return "confirmationaddpart";
+        }
     }
-
 }
