@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -34,10 +35,30 @@ public class AddPartController {
     }
 
     @PostMapping("/updatePart")
-    public String updatePart(@ModelAttribute("part") Part part) {
-        partService.save(part); // Save the updated part
+    public String updatePart(@Valid @ModelAttribute("part") Part part, BindingResult bindingResult) {
+        // Check if the inventory is below the minimum
+        if (part.getInv() < part.getMinInventory()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory is below the minimum allowed.");
+        }
+
+        // Check if the inventory exceeds the maximum (only if the minimum check passed)
+        if (part.getInv() > part.getMaxInventory()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
+        }
+
+        // Handle other validation errors here if needed
+
+        if (bindingResult.hasErrors()) {
+            // Return to the form with error messages
+            return "partForm";
+        }
+
+        // Handle the case when validation passes
+        // Save the updated part
+        partService.save(part);
         return "redirect:/";
     }
+
     @GetMapping("/showPartFormForUpdate")
     public String showPartFormForUpdate(@RequestParam("partID") int theId, Model theModel) {
         PartService repo = context.getBean(PartServiceImpl.class);

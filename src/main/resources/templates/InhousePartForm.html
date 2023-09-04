@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Inhouse Part Detail</title>
@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Inhouse Part Detail</h1>
-<form th:action="@{/showFormAddInPart}" th:object="${inhousepart}" method="POST">
+<form th:action="@{/updateInhousePart}" th:object="${inhousepart}" method="POST">
 
     <!-- Add hidden form field to handle update -->
     <input type="hidden" th:field="*{id}" />
@@ -31,7 +31,6 @@
 
     <p><input type="submit" value="Submit" /></p>
 </form>
-
 
 <a href="http://localhost:8080/">Link to Main Screen</a>
 </body>

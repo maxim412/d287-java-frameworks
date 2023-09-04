@@ -59,40 +59,51 @@ public class AddProductController {
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel) {
         theModel.addAttribute("product", product);
 
-        if(bindingResult.hasErrors()){
-            ProductService productService = context.getBean(ProductServiceImpl.class);
-            Product product2=productService.findById((int)product.getId());
-            theModel.addAttribute("parts", partService.findAll());
-            List<Part>availParts=new ArrayList<>();
-            for(Part p: partService.findAll()){
-                if(!product2.getParts().contains(p))availParts.add(p);
-            }
-            theModel.addAttribute("availparts",availParts);
-            theModel.addAttribute("assparts",product2.getParts());
-            return "productForm";
+        // Check for low inventory
+        if (product.getInv() < product.getMinInventory()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory is below the minimum allowed.");
         }
- //       theModel.addAttribute("assparts", assparts);
- //       this.product=product;
-//        product.getParts().addAll(assparts);
-        else {
-            ProductService repo = context.getBean(ProductServiceImpl.class);
-            if(product.getId()!=0) {
-                Product product2 = repo.findById((int) product.getId());
-                PartService partService1 = context.getBean(PartServiceImpl.class);
-                if(product.getInv()- product2.getInv()>0) {
-                    for (Part p : product2.getParts()) {
-                        int inv = p.getInv();
-                        p.setInv(inv - (product.getInv() - product2.getInv()));
-                        partService1.save(p);
-                    }
+
+        // Check for high inventory (only if low inventory check passes)
+        if (product.getInv() > product.getMaxInventory()) {
+            bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
+        }
+        if(bindingResult.hasErrors()) {
+            ProductService productService = context.getBean(ProductServiceImpl.class);
+            Product product2=productService.findById((int) product.getId());
+            theModel.addAttribute("parts", partService.findAll());
+            List<Part> availParts=new ArrayList<>();
+            for(Part p: partService.findAll()){
+                if (!product2.getParts().contains(p)) {
+                    availParts.add(p);
                 }
             }
-            else{
+            theModel.addAttribute("availparts", availParts);
+            theModel.addAttribute("assparts", product2.getParts());
+            return "productForm";
+        }
+
+        // Handle other logic for submitting the form
+        // ...
+
+        ProductService repo = context.getBean(ProductServiceImpl.class);
+        if (product.getId() != 0) {
+            Product product2 = repo.findById((int) product.getId());
+            PartService partService1 = context.getBean(PartServiceImpl.class);
+            if (product.getInv() - product2.getInv() > 0) {
+                for (Part p : product2.getParts()) {
+                    int inv = p.getInv();
+                    p.setInv(inv - (product.getInv() - product2.getInv()));
+                    partService1.save(p);
+                }
+            } else {
                 product.setInv(0);
             }
             repo.save(product);
             return "confirmationaddproduct";
         }
+
+        return "mainscreen";
     }
 
     @GetMapping("/showProductFormForUpdate")

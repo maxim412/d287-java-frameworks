@@ -52,11 +52,11 @@ public class VeloxsDataInitializer implements CommandLineRunner {
             Integer count = entry.getValue();
 
             if (count > 1) {
-                Part multiPackPart = new Part("Multi-pack " + partName, 200 * count, 999 * count, 100,101);
+                Part multiPackPart = new Part("Multi-pack " + partName, 200 * count,  60* count, 100,200);
                 partsSet.add(multiPackPart);
                 partRepository.save(multiPackPart);
             } else {
-                Part part = new Part(partName, 200, 999,100,101);
+                Part part = new Part(partName, 200,150 ,100,200);
                 partsSet.add(part);
                 partRepository.save(part);
             }
@@ -66,7 +66,7 @@ public class VeloxsDataInitializer implements CommandLineRunner {
             String productName = entry.getKey();
             Integer count = entry.getValue();
 
-            Product product = new Product(productName, 1000 * count, 999* count);
+            Product product = new Product(productName, 1000 * count, 140* count, 100, 150);
             productsSet.add(product);
             productRepository.save(product);
         }

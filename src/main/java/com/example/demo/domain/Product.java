@@ -31,13 +31,34 @@ public class Product implements Serializable {
     @ManyToMany(cascade=CascadeType.ALL, mappedBy = "products")
     Set<Part> parts= new HashSet<>();
 
+    private int minInventory;
+
+    public int getMinInventory() {
+        return minInventory;
+    }
+
+    public void setMinInventory(int minInventory) {
+        this.minInventory = minInventory;
+    }
+
+    private int maxInventory;
+
+    public int getMaxInventory() {
+        return maxInventory;
+    }
+
+    public void setMaxInventory(int minInventory) {
+        this.maxInventory = minInventory;
+    }
     public Product() {
     }
 
-    public Product(String name, double price, int inv) {
+    public Product(String name, double price, int inv, int minInventory, int maxInventory) {
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.minInventory = minInventory;
+        this.maxInventory = maxInventory;
     }
 
     public Product(long id, String name, double price, int inv) {

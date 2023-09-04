@@ -67,7 +67,7 @@ and printed the name, price, and inventory by the product's getter methods.
 
 
 
-Note 4: 9/3/23 9:55PM
+Note 4: 9/3/23 9:55PM.
 
 File: mainscreen.html, MainScreenControllerr.java, buyButtonSuccessMessage.html, buyButtonFailureMessage.html
 
@@ -107,5 +107,136 @@ If it can't find the product, adds a failure attribute message to the model and 
 In buyButtonFailureMessage.html 1-19, labeled the title Failure Message, set a timeout of 2000 that afterwards redirects to mainscreen.
 Created a h1 labeled Failure! And paragraph saying the purchase failed.
 
-buyButtonSuccesssMessage.html 1-19, labeled the title Success Message, set a timeout of 2000 that afterwards redirects to mainscreen.
-Created a h1 labeled Success! And paragraph saying the purchase succeeded..
+In buyButtonSuccesssMessage.html 1-19, labeled the title Success Message, set a timeout of 2000 that afterwards redirects to mainscreen.
+Created a h1 labeled Success! And paragraph saying the purchase succeeded.
+
+
+
+Note 5: 9/4/2023 3:47PM.
+
+Prompt: G. Modify the parts to track maximum and minimum inventory by doing the following:
+
+•   Add additional fields to the part entity for maximum and minimum inventory.
+
+•   Modify the sample inventory to include the maximum and minimum fields.
+
+•   Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
+
+File Name: Part.java, VeloxsDataInitalizer.java, partForm.html, InhousePartForm.html, OutsorcedPartForm.html
+veloxscomputerdb.mv, application.properties
+
+Lines: application.properties - line 6, Part.java 33-37, 47-53, 94-108 VeloxsDataInitalizer.java - 55, 59, partForm.html - 21 -25,
+InhousePartForm.html - 24-28, OutsourcedPartForm.html - 24-28
+
+Changes: 
+
+application.properties: Changed db name (spring.datasource.url=) to veloxscomputerdb.mv. Also renamed the db file to veloxscomputerdb.mv.
+
+InhousePartForm.html - Added input fields for max and min inventory. Labeled them respectively, and put an error field
+for their respective name.
+
+OutsourcedPartForm.html - Again, added input fields for max and min inventory. Labeled them respectively, and put an error field
+for their respective name.
+
+Part.java - Created variable max and min inventory. Updated the constructor to have arguments max and min inventory, updated with two
+this. statements to set max and min inventory. Created getters and setters for max and min inventory.
+
+VeloxsDataInitalizer.java - updated the part and multPackPart instance constructors to have min and max inventory fields.
+
+
+
+Note 6: 6:29PM, 9/4/2023.
+
+Prompt H. Add validation for between or at the maximum and minimum fields. The validation must include the following:
+
+•   Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
+
+•   Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
+
+•   Display error messages when adding and updating parts if the inventory is greater than the maximum.
+
+
+File Names: AddInousePartController.java, AddOutsourcedPartController.java, AddPartController.java, AddProductController.java, InhousePartForm.html,
+
+
+Lines: AddInHousePartController.java 29-53, AddOutsourcedPartController.java 30-54, AddPartController.java 39-57, AddProductController.java
+62-112, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, Product.java 34-52, 60-61, productForm.html 24-26,
+VeloxsDataInitializer.java 69
+
+Changes:
+
+AddInHousePartController.java - changed function 'submitForm' to 'updateInHousePart' and mapping 'showFormAddInPart' to 'updateInHousePart' to not conflict with other
+files.
+
+In the updateInhousePart function, added a check to see if inhoused part's inventory is less than min inventory, if so, display a message that the 
+inventory is below min inventory using bindingResult error.
+
+Also added a check to see if inhoused part's inventory is greater than max inventory, if so, display a message that the
+inventory is greater than max inventory using bindingResult error.
+
+
+AddOutsourcedPartController.java - changed function 'submitForm' to 'updateOutsourcedPart' and mapping 'showFormAddOutPart' to 'updateOutsourcedPart' to not conflict with other
+files.
+
+In the updateOutsourcedPart function, added a check to to see if outsourced part's inventory is less than min inventory, if so, display a message that the
+inventory is below min inventory using bindingResult error.
+
+Also added a check to see if outsourced art's inventory is greater than max inventory, if so, display a message that the
+inventory is greater than max inventory using bindingResult error.
+
+
+AddPartController.java - 
+
+In the updatePart function, added a check to see if  part's inventory is less than min inventory, if so, display a message that the
+inventory is below min inventory using bindingResult error.
+
+Also added a check to see if part's inventory is greater than max inventory, if so, display a message that the
+inventory is greater than max inventory using bindingResult error.
+
+Also added a check to see if binding result has errors, if so, return (redirect to ) part form. 
+
+
+AddProductController.java -
+
+In the submitForm function, added a check to see if  product's inventory is less than min inventory, if so, display a message that the
+inventory is below min inventory using bindingResult error.
+
+Also added a check to see if product's inventory is greater than max inventory, if so, display a message that the
+inventory is greater than max inventory using bindingResult error.
+
+Also added a check to see if binding result has errors, if so, return (redirect to ) part form. 
+
+At the end of the function, added a return ( redirect to ) mainscreen statement.
+
+InhousePartForm.html 10:
+
+Changed action mapping from showFormAddInPart to updateInhousePart.
+
+
+mainscreen.html:
+
+Added th fields to the thead for min and max inventory.
+
+For the tr display of the products values, added a th text field for min and max inventory.
+
+
+OutsourcedPartForm.html: 
+
+Changed action mapping from showFormAddInPart to updateOutsourcedPart.
+
+
+Product.java:
+
+Added variables for max and min inventory, as well as getters and setters for max and min inventory.
+
+In the Product constructor, added arguments for max and min inventory, and this. statements to declare them to max and min inventory.
+
+
+productForm.html:
+
+Added input text fields for min and max inventory.
+
+
+VeloxsDataInitializer.java:
+
+Edited the initialized Product instance to have min and max inventory fields.
