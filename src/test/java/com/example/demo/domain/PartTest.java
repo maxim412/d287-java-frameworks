@@ -102,6 +102,42 @@ class PartTest {
     }
 
     @Test
+    void getMinInventory() {
+        int minInventory = 1;
+        partIn.setMinInventory(minInventory);
+        assertEquals(minInventory, partIn.getMinInventory());
+        partOut.setMinInventory(minInventory);
+        assertEquals(minInventory, partOut.getMinInventory());
+    }
+
+    @Test
+    void setMinInventory() {
+        int minInventory = 1;
+        partIn.setMinInventory(minInventory);
+        assertEquals(minInventory, partIn.getMinInventory());
+        partOut.setMinInventory(minInventory);
+        assertEquals(minInventory, partOut.getMinInventory());
+    }
+
+    @Test
+    void getMaxInventory() {
+        int maxInventory = 10;
+        partIn.setMaxInventory(maxInventory);
+        assertEquals(maxInventory, partIn.getMaxInventory());
+        partOut.setMaxInventory(maxInventory);
+        assertEquals(maxInventory, partOut.getMaxInventory());
+    }
+
+    @Test
+    void setMaxInventory() {
+        int maxInventory = 10;
+        partIn.setMaxInventory(maxInventory);
+        assertEquals(maxInventory, partIn.getMaxInventory());
+        partOut.setMaxInventory(maxInventory);
+        assertEquals(maxInventory, partOut.getMaxInventory());
+    }
+
+    @Test
     void getProducts() {
         Product product1= new Product();
         Product product2= new Product();
