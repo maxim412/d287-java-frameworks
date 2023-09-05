@@ -1,8 +1,12 @@
 Note 1: 9/3/2023 8:14PM:
+
 Prompt D: Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
-File Name: about.html, MainScreenControllerr.java
-Line Number: about.html: 1-34, MainScreenControllerr.java: 97-98
+
+File Names: about.html, MainScreenControllerr.java
+Line Numbers: about.html: 1-34, MainScreenControllerr.java: 97-98
+
 Changes: 
+
 In about.html:
 
 Added an about.html page. Linked a stylesheet, added a navbar at the top linking the home and about page.
@@ -17,11 +21,16 @@ In MainScreenControllerr.java:
 
 Added mapping for /about that returns the about page.
 
+
 Note 2: 9/3/2023 8:31PM:
+
 Prompt C: Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.
 Note: Do not remove any elements that were included in the screen. You may add any additional elements you would like or any images, colors, and styles, although it is not required.
+
 File Name: mainscreen.html
+
 Line Number: 38, 17-33, 14
+
 Changes: changed the form action to /mainscreen, added a navigation bar at the top, with a logo linking to /mainscreen, and the two
 navbar links pointing to /mainscreen and /about labeled 'Home' and 'About'.
 
@@ -69,9 +78,10 @@ and printed the name, price, and inventory by the product's getter methods.
 
 Note 4: 9/3/23 9:55PM.
 
-File: mainscreen.html, MainScreenControllerr.java, buyButtonSuccessMessage.html, buyButtonFailureMessage.html
+Files: mainscreen.html, MainScreenControllerr.java, buyButtonSuccessMessage.html, buyButtonFailureMessage.html
 
 Prompt
+
 F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
 
 •   The “Buy Now” button must be next to the buttons that update and delete products.
@@ -80,9 +90,12 @@ F.  Add a “Buy Now” button to your product list. Your “Buy Now” button m
 
 •   Display a message that indicates the success or failure of a purchase.
 
+
 Lines: mainscreen.html: 101-104, MainScreenController.java: 40- 83,  buyButtonFailureMessage.html 1-19,  buyButtonSuccesssMessage.html 1-19
 
+
 Changes:
+
 
 In mainscreen.html: 
 
@@ -90,12 +103,17 @@ Added a form field with th:action called '/buyProduct' that gets passed in th:va
 
 Added a button type labeled 'Submit' called 'Buy Now'.
 
+
 In MainScreenControllerr.java: from lines 40- 83: mapped /buyButtonSuccessMessage, /buyButtonFailureMessage, /, /buyProduct. 
 Created their respective functions. 
+
 For /buyButtonSuccessMessage, created a function called buyButtonSuccessMessage that returns buyButtonSuccessMessage. 
+
 For /buyButtonFailureMessage, created a function called buyButtonFailureMessage that returns buyButtonFailureMessage.
+
 For /buyProduct, created a function called /buyProduct that requests parameters "productId" from the mainscreen.html buyButton, and also
 takes productId and model.
+
 Creates a product from the productService with the same id as what the function argument takes ( productId). 
 
 If this product isn't null, gets the inventory, and re-sets the inventory as inventory - 1, then saves the product.
@@ -114,6 +132,7 @@ Created a h1 labeled Success! And paragraph saying the purchase succeeded.
 
 Note 5: 9/4/2023 3:47PM.
 
+
 Prompt: G. Modify the parts to track maximum and minimum inventory by doing the following:
 
 •   Add additional fields to the part entity for maximum and minimum inventory.
@@ -122,13 +141,17 @@ Prompt: G. Modify the parts to track maximum and minimum inventory by doing the 
 
 •   Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
 
-File Name: Part.java, VeloxsDataInitalizer.java, partForm.html, InhousePartForm.html, OutsorcedPartForm.html
+
+File Names: Part.java, VeloxsDataInitalizer.java, partForm.html, InhousePartForm.html, OutsorcedPartForm.html
 veloxscomputerdb.mv, application.properties
+
 
 Lines: application.properties - line 6, Part.java 33-37, 47-53, 94-108 VeloxsDataInitalizer.java - 55, 59, partForm.html - 21 -25,
 InhousePartForm.html - 24-28, OutsourcedPartForm.html - 24-28
 
+
 Changes: 
+
 
 application.properties: Changed db name (spring.datasource.url=) to veloxscomputerdb.mv. Also renamed the db file to veloxscomputerdb.mv.
 
@@ -147,6 +170,7 @@ VeloxsDataInitalizer.java - updated the part and multPackPart instance construct
 
 Note 6: 6:29PM, 9/4/2023.
 
+
 Prompt H. Add validation for between or at the maximum and minimum fields. The validation must include the following:
 
 •   Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
@@ -163,7 +187,9 @@ Lines: AddInHousePartController.java 29-53, AddOutsourcedPartController.java 30-
 62-112, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, Product.java 34-52, 60-61, productForm.html 24-26,
 VeloxsDataInitializer.java 69
 
+
 Changes:
+
 
 AddInHousePartController.java - changed function 'submitForm' to 'updateInHousePart' and mapping 'showFormAddInPart' to 'updateInHousePart' to not conflict with other
 files.
@@ -240,3 +266,32 @@ Added input text fields for min and max inventory.
 VeloxsDataInitializer.java:
 
 Edited the initialized Product instance to have min and max inventory fields.
+
+
+Note 7, 12:53AM, 9/5/2023:
+
+Prompt: I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
+
+Files: PartTest.Java
+
+Lines: 104-138
+
+
+
+Changes: 
+
+Created test void function getMinInventory that creates a var minInventory and sets it to 1. Sets partIn minInventory to 
+minInventory. AssertsEquals minInventory and partIn.getMinInventory to check if the two values are the same. Sets partOut minInventory 
+to minInventory. AssertsEquals minInventory and partOut.getMinInventory to check if the two values are the same. 
+
+Created test void function setMinInventory that creates a var minInventory and sets it to 1. Sets partIn minInventory to minInventory. 
+AssertsEquals minInventory and partIn.getMinInventory to check if the two values are the same. Sets partOut minInventory to minInventory. 
+AssertsEquals minInventory and partOut.getMinInventory to check if the two values are the same.
+
+Created test void function getMaxInventory that creates a var maxInventory and sets it to 10. Sets partIn MaxInventory to MaxInventory.
+AssertsEquals MaxInventory and partIn.getMaxInventory to check if the two values are the same. Sets partOut MaxInventory to MaxInventory. 
+AssertsEquals MaxInventory and partOut.getMaxInventory to check if the two values are the same. 
+
+Created test void function setMaxInventory that creates a var maxInventory and sets it to 10. Sets partIn MaxInventory to MaxInventory. 
+AssertsEquals MaxInventory and partIn.getMaxInventory to check if the two values are the same. Sets partOut MaxInventory to MaxInventory. 
+AssertsEquals MaxInventory and partOut.getMaxInventory to check if the two values are the same.
