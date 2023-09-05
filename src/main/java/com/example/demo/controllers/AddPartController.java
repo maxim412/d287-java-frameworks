@@ -46,14 +46,12 @@ public class AddPartController {
             bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
         }
 
-        // Handle other validation errors here if needed
 
         if (bindingResult.hasErrors()) {
             // Return to the form with error messages
             return "partForm";
         }
 
-        // Handle the case when validation passes
         // Save the updated part
         partService.save(part);
         return "redirect:/";
@@ -95,10 +93,9 @@ public class AddPartController {
             return "partForm";
         }
 
-        // Handle the case when no part is found with the given ID
-        // You can add appropriate error handling or redirection logic here
+
         System.out.println("Part not found with ID: " + theId);
-        return "errorpage"; // Adjust this to your needs
+        return "errorpage";
     }
 
 
