@@ -3,9 +3,7 @@ package com.example.demo.controllers;
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
 import com.example.demo.service.PartService;
-import com.example.demo.service.PartServiceImpl;
 import com.example.demo.service.ProductService;
-import com.example.demo.service.ProductServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Controller;
@@ -20,40 +18,31 @@ import javax.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- *
- *
- *
- */
 @Controller
 public class AddProductController {
+
     @Autowired
     private ApplicationContext context;
     private PartService partService;
-
     private ProductService productService;
-    private List<Part> theParts;
     private static Product product1;
-    private Product product;
 
     @GetMapping("/showFormAddProduct")
     public String showFormAddPart(Model theModel) {
         theModel.addAttribute("parts", partService.findAll());
-        product = new Product();
-        product1=product;
-        theModel.addAttribute("product", product);
+        product1 = new Product();
+        theModel.addAttribute("product", product1);
 
-        List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
-            if(!product.getParts().contains(p))availParts.add(p);
+        List<Part> availParts = new ArrayList<>();
+        for (Part p : partService.findAll()) {
+            if (!product1.getParts().contains(p)) {
+                availParts.add(p);
+            }
         }
-        theModel.addAttribute("availparts",availParts);
-        theModel.addAttribute("assparts",product.getParts());
+        theModel.addAttribute("availparts", availParts);
+        theModel.addAttribute("assparts", product1.getParts());
         return "productForm";
     }
-
-
 
     @PostMapping("/showFormAddProduct")
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel) {
@@ -68,12 +57,12 @@ public class AddProductController {
         if (product.getInv() > product.getMaxInventory()) {
             bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
         }
-        if(bindingResult.hasErrors()) {
-            ProductService productService = context.getBean(ProductServiceImpl.class);
-            Product product2=productService.findById((int) product.getId());
+
+        if (bindingResult.hasErrors()) {
+            Product product2 = productService.findById((int) product.getId());
             theModel.addAttribute("parts", partService.findAll());
-            List<Part> availParts=new ArrayList<>();
-            for(Part p: partService.findAll()){
+            List<Part> availParts = new ArrayList<>();
+            for (Part p : partService.findAll()) {
                 if (!product2.getParts().contains(p)) {
                     availParts.add(p);
                 }
@@ -83,22 +72,11 @@ public class AddProductController {
             return "productForm";
         }
 
-        // Handle other logic for submitting the form
-        // ...
+        ProductService repo = context.getBean(ProductService.class);
 
-        ProductService repo = context.getBean(ProductServiceImpl.class);
         if (product.getId() != 0) {
             Product product2 = repo.findById((int) product.getId());
-            PartService partService1 = context.getBean(PartServiceImpl.class);
-            if (product.getInv() - product2.getInv() > 0) {
-                for (Part p : product2.getParts()) {
-                    int inv = p.getInv();
-                    p.setInv(inv - (product.getInv() - product2.getInv()));
-                    partService1.save(p);
-                }
-            } else {
-                product.setInv(0);
-            }
+            product.setInv(product2.getInv()); // Set the inventory to the current value
             repo.save(product);
             return "confirmationaddproduct";
         }
@@ -109,27 +87,27 @@ public class AddProductController {
     @GetMapping("/showProductFormForUpdate")
     public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel) {
         theModel.addAttribute("parts", partService.findAll());
-        ProductService repo = context.getBean(ProductServiceImpl.class);
-        Product theProduct = repo.findById(theId);
-        product1=theProduct;
-    //    this.product=product;
-        //set the employ as a model attibute to prepopulate the form
+        Product theProduct = productService.findById(theId);
+        product1 = theProduct;
+
         theModel.addAttribute("product", theProduct);
-        theModel.addAttribute("assparts",theProduct.getParts());
-        List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
-            if(!theProduct.getParts().contains(p))availParts.add(p);
+        theModel.addAttribute("assparts", theProduct.getParts());
+
+        List<Part> availParts = new ArrayList<>();
+        for (Part p : partService.findAll()) {
+            if (!theProduct.getParts().contains(p)) {
+                availParts.add(p);
+            }
         }
-        theModel.addAttribute("availparts",availParts);
-        //send over to our form
+        theModel.addAttribute("availparts", availParts);
+
         return "productForm";
     }
 
     @GetMapping("/deleteproduct")
     public String deleteProduct(@RequestParam("productID") int theId, Model theModel) {
-        ProductService productService = context.getBean(ProductServiceImpl.class);
-        Product product2=productService.findById(theId);
-        for(Part part:product2.getParts()){
+        Product product2 = productService.findById(theId);
+        for (Part part : product2.getParts()) {
             part.getProducts().remove(product2);
             partService.save(part);
         }
@@ -140,50 +118,66 @@ public class AddProductController {
         return "confirmationdeleteproduct";
     }
 
-    public AddProductController(PartService partService) {
+    public AddProductController(PartService partService, ProductService productService) {
         this.partService = partService;
+        this.productService = productService;
     }
-// make the add and remove buttons work
 
     @GetMapping("/associatepart")
-    public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel){
-    //    theModel.addAttribute("product", product);
-    //    Product product1=new Product();
-        if (product1.getName()==null) {
+    public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel) {
+        if (product1.getName() == null) {
             return "saveproductscreen";
+        } else {
+            Part selectedPart = partService.findById(theID);
+
+            // Add the selected part to the product
+            product1.getParts().add(selectedPart);
+
+            // Add the product to the part's list of products
+            selectedPart.getProducts().add(product1);
+
+            // Save the updated product and part
+            productService.save(product1);
+            partService.save(selectedPart);
+
+            theModel.addAttribute("product", product1);
+            theModel.addAttribute("assparts", product1.getParts());
+
+            List<Part> availParts = new ArrayList<>();
+            for (Part p : partService.findAll()) {
+                if (!product1.getParts().contains(p)) {
+                    availParts.add(p);
+                }
+            }
+            theModel.addAttribute("availparts", availParts);
+
+            return "productForm";
         }
-        else{
-        product1.getParts().add(partService.findById(theID));
-        partService.findById(theID).getProducts().add(product1);
-        ProductService productService = context.getBean(ProductServiceImpl.class);
-        productService.save(product1);
-        partService.save(partService.findById(theID));
-        theModel.addAttribute("product", product1);
-        theModel.addAttribute("assparts",product1.getParts());
-        List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
-            if(!product1.getParts().contains(p))availParts.add(p);
-        }
-        theModel.addAttribute("availparts",availParts);
-        return "productForm";}
- //        return "confirmationassocpart";
     }
+
     @GetMapping("/removepart")
-    public String removePart(@RequestParam("partID") int theID, Model theModel){
-        theModel.addAttribute("product", product);
-      //  Product product1=new Product();
-        product1.getParts().remove(partService.findById(theID));
-        partService.findById(theID).getProducts().remove(product1);
-        ProductService productService = context.getBean(ProductServiceImpl.class);
-        productService.save(product1);
-        partService.save(partService.findById(theID));
+    public String removePart(@RequestParam("partID") int theID, Model theModel) {
         theModel.addAttribute("product", product1);
-        theModel.addAttribute("assparts",product1.getParts());
-        List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
-            if(!product1.getParts().contains(p))availParts.add(p);
+        product1.getParts().remove(partService.findById(theID));
+
+        // Remove the product from the part's list of products
+        Part selectedPart = partService.findById(theID);
+        selectedPart.getProducts().remove(product1);
+
+        // Save the updated product and part
+        productService.save(product1);
+        partService.save(selectedPart);
+
+        theModel.addAttribute("assparts", product1.getParts());
+
+        List<Part> availParts = new ArrayList<>();
+        for (Part p : partService.findAll()) {
+            if (!product1.getParts().contains(p)) {
+                availParts.add(p);
+            }
         }
-        theModel.addAttribute("availparts",availParts);
+        theModel.addAttribute("availparts", availParts);
+
         return "productForm";
     }
 }
