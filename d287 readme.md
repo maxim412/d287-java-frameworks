@@ -230,6 +230,9 @@ inventory is below min inventory using bindingResult error.
 Also added a check to see if product's inventory is greater than max inventory, if so, display a message that the
 inventory is greater than max inventory using bindingResult error.
 
+Updated this to update with the new inventory from the submit form. Removed the lines creating a new product2 by the repo find id of 
+product id, and removed setting product inv to product 2's inventory. Instead, just saved the original (and updated )product to repo.
+
 Also added a check to see if binding result has errors, if so, return (redirect to ) part form. 
 
 At the end of the function, added a return ( redirect to ) mainscreen statement.
