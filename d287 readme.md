@@ -184,7 +184,7 @@ File Names: AddInousePartController.java, AddOutsourcedPartController.java, AddP
 
 
 Lines: AddInHousePartController.java 29-53, AddOutsourcedPartController.java 30-54, AddPartController.java 39-57, AddProductController.java
-62-112, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, Product.java 34-52, 60-61, productForm.html 24-26,
+30-179, 6, 8, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, Product.java 34-52, 60-61, productForm.html 24-26,
 VeloxsDataInitializer.java 69
 
 
@@ -224,18 +224,41 @@ Also added a check to see if binding result has errors, if so, return (redirect 
 
 AddProductController.java -
 
+Added imports for PartServiceImpl and ProductServiceImpl.
+
 In the submitForm function, added a check to see if  product's inventory is less than min inventory, if so, display a message that the
-inventory is below min inventory using bindingResult error.
+inventory is below min inventory using bindingResult error, and return product form.
 
 Also added a check to see if product's inventory is greater than max inventory, if so, display a message that the
-inventory is greater than max inventory using bindingResult error.
+inventory is greater than max inventory using bindingResult error and return product form.
 
 Updated this to update with the new inventory from the submit form. Removed the lines creating a new product2 by the repo find id of 
 product id, and removed setting product inv to product 2's inventory. Instead, just saved the original (and updated )product to repo.
 
+Added a check to see if product's id is not 0, if so, creat a new product ( product 2) from the product service by the id of product.
+
+Created a new partservice (partservice1) by context beans.
+
+Created a new variable inventoryDifference which is the difference in inventory between product 1 and 2. Then set the inventory of product2 to product's inventory and saved product2 to the productService (repo).
+
+If the inventory difference is greater than 0, parse the product2's parts and create a variable called partInventory which is equal to to the parsed part's inventory. Then set part's inventory to the partInventory - inventorydifference.
+
+Then saved the parts to the part service.
+
+Lastly, saved the product to the productService (repo) and returned the confirmationaddproduct page.
+
+For function showProductFormForUpdate, created a repo using the context beans productservice.
+
+For function deleteProduct, created a productService using context beans ProductService.impl
+
+For function associatePart, edited the first else statement to add to product1's parts ( productservice's parts by id). Created a productService using context beans ProductService.impl. Saved to the partservice the part by the id.
+
+For function removePart, edited the attribute adding to be of product instead of product1. Added functionality for the partservice removing product1's part by the id. Added a statement to add attributes to the model for product.
+
 Also added a check to see if binding result has errors, if so, return (redirect to ) part form. 
 
 At the end of the function, added a return ( redirect to ) mainscreen statement.
+
 
 InhousePartForm.html 10:
 

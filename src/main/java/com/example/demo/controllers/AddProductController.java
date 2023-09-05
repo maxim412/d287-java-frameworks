@@ -51,6 +51,7 @@ public class AddProductController {
         // Check for low inventory
         if (product.getInv() < product.getMinInventory()) {
             bindingResult.rejectValue("inv", "error.inv", "Inventory is below the minimum allowed.");
+            return "productForm";
         }
 
         // Check for high inventory (only if low inventory check passes)
@@ -59,16 +60,6 @@ public class AddProductController {
         }
 
         if (bindingResult.hasErrors()) {
-            Product product2 = productService.findById((int) product.getId());
-            theModel.addAttribute("parts", partService.findAll());
-            List<Part> availParts = new ArrayList<>();
-            for (Part p : partService.findAll()) {
-                if (!product2.getParts().contains(p)) {
-                    availParts.add(p);
-                }
-            }
-            theModel.addAttribute("availparts", availParts);
-            theModel.addAttribute("assparts", product.getParts());
             return "productForm";
         }
 
