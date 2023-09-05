@@ -68,21 +68,21 @@ public class AddProductController {
                 }
             }
             theModel.addAttribute("availparts", availParts);
-            theModel.addAttribute("assparts", product2.getParts());
+            theModel.addAttribute("assparts", product.getParts());
             return "productForm";
         }
 
         ProductService repo = context.getBean(ProductService.class);
 
         if (product.getId() != 0) {
-            Product product2 = repo.findById((int) product.getId());
-            product.setInv(product2.getInv()); // Set the inventory to the current value
+            // Update the inventory with the new value
             repo.save(product);
             return "confirmationaddproduct";
         }
 
         return "mainscreen";
     }
+
 
     @GetMapping("/showProductFormForUpdate")
     public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel) {
