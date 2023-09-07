@@ -34,28 +34,6 @@ public class AddPartController {
         this.partService = partService;
     }
 
-    @PostMapping("/updatePart")
-    public String updatePart(@Valid @ModelAttribute("part") Part part, BindingResult bindingResult) {
-        // Check if the inventory is below the minimum
-        if (part.getInv() < part.getMinInventory()) {
-            bindingResult.rejectValue("inv", "error.inv", "Inventory is below the minimum allowed.");
-        }
-
-        // Check if the inventory exceeds the maximum (only if the minimum check passed)
-        if (part.getInv() > part.getMaxInventory()) {
-            bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
-        }
-
-
-        if (bindingResult.hasErrors()) {
-            // Return to the form with error messages
-            return "partForm";
-        }
-
-        // Save the updated part
-        partService.save(part);
-        return "redirect:/";
-    }
 
     @GetMapping("/showPartFormForUpdate")
     public String showPartFormForUpdate(@RequestParam("partID") int theId, Model theModel) {

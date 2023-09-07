@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import com.example.demo.domain.InhousePart;
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
 import com.example.demo.repositories.PartRepository;
@@ -52,21 +53,23 @@ public class VeloxsDataInitializer implements CommandLineRunner {
             Integer count = entry.getValue();
 
             if (count > 1) {
-                Part multiPackPart = new Part("Multi-pack " + partName, 200 * count,  60* count, 100,200);
+                Part multiPackPart = new InhousePart("Multi-pack " + partName, 5 * count,  5* count, 5,10);
                 partsSet.add(multiPackPart);
                 partRepository.save(multiPackPart);
             } else {
-                Part part = new Part(partName, 200,150 ,100,200);
+                Part part = new InhousePart(partName, 200,5 ,5,10);
                 partsSet.add(part);
                 partRepository.save(part);
             }
+
+
         }
 
         for (Map.Entry<String, Integer> entry : productCounts.entrySet()) {
             String productName = entry.getKey();
             Integer count = entry.getValue();
 
-            Product product = new Product(productName, 1000 * count, 140* count, 100, 150);
+            Product product = new Product(productName, 1000 * count, 5* count);
             productsSet.add(product);
             productRepository.save(product);
         }
@@ -93,5 +96,10 @@ public class VeloxsDataInitializer implements CommandLineRunner {
             System.out.println("--------------------");
         });
 
+        System.out.println("Started in Bootstrap");
+        System.out.println("Number of Products: "+productRepository.count());
+        System.out.println(productRepository.findAll());
+        System.out.println("Number of Parts: "+partRepository.count());
+        System.out.println(partRepository.findAll());
     }
 }

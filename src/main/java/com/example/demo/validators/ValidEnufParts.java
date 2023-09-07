@@ -18,7 +18,6 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ValidEnufParts {
     String message() default "There aren't enough parts in inventory!";
-    Class<?> [] groups() default {};
-    Class<? extends Payload> [] payload() default {};
-
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
 }

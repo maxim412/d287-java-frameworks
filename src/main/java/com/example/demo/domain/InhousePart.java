@@ -14,7 +14,16 @@ import javax.persistence.Entity;
 public class InhousePart extends Part{
     int partId;
 
+    public InhousePart(String name, double price, int inv, int minInventory, int maxInventory) {
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.minInventory = minInventory;
+        this.maxInventory = maxInventory;
+    }
+
     public InhousePart() {
+
     }
 
     public int getPartId() {

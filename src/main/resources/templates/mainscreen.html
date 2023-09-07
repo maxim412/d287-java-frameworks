@@ -58,11 +58,11 @@
         </thead>
         <tbody>
         <tr th:each="tempPart : ${parts}">
-            <td th:text="${tempPart.name}">1</td>
-            <td th:text="${tempPart.price}">1</td>
-            <td th:text="${tempPart.inv}">1</td>
-            <td th:text="${tempPart.minInventory}">1</td> <!-- Display Min Inventory -->
-            <td th:text="${tempPart.maxInventory}">1</td> <!-- Display Max Inventory -->
+            <td th:text="${tempPart.name}"></td>
+            <td th:text="${tempPart.price}"></td>
+            <td th:text="${tempPart.inv}"></td>
+            <td th:text="${tempPart.minInventory}"></td> <!-- Display Min Inventory -->
+            <td th:text="${tempPart.maxInventory}"></td> <!-- Display Max Inventory -->
             <td>
                 <a th:href="@{/showPartFormForUpdate(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
                 <a th:href="@{/deletepart(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3"
@@ -93,18 +93,14 @@
             <th>Name</th>
             <th>Price</th>
             <th>Inventory</th>
-            <th>Min Inventory</th>
-            <th>Max Inventory</th>
             <th>Action</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="tempProduct : ${products}">
-            <td th:text="${tempProduct.name}">1</td>
-            <td th:text="${tempProduct.price}">1</td>
-            <td th:text="${tempProduct.inv}">1</td>
-            <td th:text="${tempProduct.minInventory}">1</td> <!-- Display Min Inventory -->
-            <td th:text="${tempProduct.maxInventory}">1</td> <!-- Display Max Inventory -->
+            <td th:text="${tempProduct.name}"></td>
+            <td th:text="${tempProduct.price}"></td>
+            <td th:text="${tempProduct.inv}"></td>
             <td><a th:href="@{/showProductFormForUpdate(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
                 <a th:href="@{/deleteproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3"
                    onclick="if(!(confirm('Are you sure you want to delete this product?')))return false">Delete</a>

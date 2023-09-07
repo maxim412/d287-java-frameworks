@@ -43,15 +43,20 @@ Note: Make sure the sample inventory is added only when both the part and produc
 appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items 
 are added, make a “multi-pack” part.
 
-File Name: VeloxsDataInitializer.java
+File Name: VeloxsDataInitializer.java, InhousePart.java, OutsourcedPart.java.
 
-Line Number: 1-97
+Line Numbers: VeloxsDataInitializer.java 1-97, InhousePart.java 17-25, OutsourcedPart.java 17-24
 
-Changes: Added the two repos, created an initializer linking the repos.
+Changes: 
 
-Create a run method that clears the database
 
-Create two HashMaps for product & part counts.
+VeloxsDataInitializer.java:
+
+Added the two repos, created an initializer linking the repos.
+
+Created a run method that clears the database
+
+Created two HashMaps for product & part counts.
 
 Created two String Arrays for product and part names.
 
@@ -60,10 +65,10 @@ Parsed through the productNames & partNames arrays and added the key of the prod
 Create two sets, partSet and productSet as LinkedHashSets to store parts and products.
 
 Parsed through Map.Entry<String, Integer> entry : partCounts.entrySet(), to get the part name and it's respective count.
-Then checked if it's count is greater than 1, if so that means it's a duplicate, so it creates a multipack, adds it to the Set, and saves it
+Then checked if it's count is greater than 1, if so that means it's a duplicate, so it creates a multipack of an inhouse part, adds it to the Set, and saves it
 to the repo.
 
-If it's not a multipack, save it to the set and the repo.
+If it's not a multipack, save it as an inhouse part to the set and the repo.
 
 Parsed through Map.Entry<String, Integer> entry : productCounts.entrySet() and got the productName from the key, and the count, from the entry
 value. Created a new product, saved it to the set, and saved it to the repository.
@@ -73,6 +78,18 @@ and printed the name, price, and inventory by the product's getter methods.
 
 Then, created a list of the partSet, called sortedParts, then sorted it with Comparator by PartName, then parsed through it
 and printed the name, price, and inventory by the product's getter methods.
+
+ 
+
+
+InhousePart.java:
+
+Added to the constructor for inv, min inventory, and max inventory.
+
+
+OutsourcedPart.java:
+
+Added to the constructor for inv, min inventory, and max inventory.
 
 
 
@@ -153,7 +170,7 @@ InhousePartForm.html - 24-28, OutsourcedPartForm.html - 24-28
 Changes: 
 
 
-application.properties: Changed db name (spring.datasource.url=) to veloxscomputerdb.mv. Also renamed the db file to veloxscomputerdb.mv.
+application.properties: Changed db name (spring.datasource.url=) to veloxscomputerdb Also renamed the db file to veloxscomputerdb.mv.
 
 InhousePartForm.html - Added input fields for max and min inventory. Labeled them respectively, and put an error field
 for their respective name.
@@ -180,12 +197,11 @@ Prompt H. Add validation for between or at the maximum and minimum fields. The v
 •   Display error messages when adding and updating parts if the inventory is greater than the maximum.
 
 
-File Names: AddInousePartController.java, AddOutsourcedPartController.java, AddPartController.java, AddProductController.java, InhousePartForm.html,
+File Names: AddInousePartController.java, AddOutsourcedPartController.java, AddPartController.java, AddProductController.java, InhousePartForm.html, EnufPartsValidator.java.
 
 
-Lines: AddInHousePartController.java 29-53, AddOutsourcedPartController.java 30-54, AddPartController.java 39-57, AddProductController.java
-30-179, 6, 8, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, Product.java 34-52, 60-61, productForm.html 24-26,
-VeloxsDataInitializer.java 69
+Lines: AddInHousePartController.java 29-53, AddOutsourcedPartController.java 30-54,  AddProductController.java
+52-92, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, EnufPartsValidator.java - 36-49.
 
 
 Changes:
@@ -204,60 +220,36 @@ inventory is greater than max inventory using bindingResult error.
 AddOutsourcedPartController.java - changed function 'submitForm' to 'updateOutsourcedPart' and mapping 'showFormAddOutPart' to 'updateOutsourcedPart' to not conflict with other
 files.
 
-In the updateOutsourcedPart function, added a check to to see if outsourced part's inventory is less than min inventory, if so, display a message that the
+In the updateOutsourcedPart function, added a check to see if outsourced part's inventory is less than min inventory, if so, display a message that the
 inventory is below min inventory using bindingResult error.
 
-Also added a check to see if outsourced art's inventory is greater than max inventory, if so, display a message that the
+Also added a check to see if outsourced part's inventory is greater than max inventory, if so, display a message that the
 inventory is greater than max inventory using bindingResult error.
-
-
-AddPartController.java - 
-
-In the updatePart function, added a check to see if  part's inventory is less than min inventory, if so, display a message that the
-inventory is below min inventory using bindingResult error.
-
-Also added a check to see if part's inventory is greater than max inventory, if so, display a message that the
-inventory is greater than max inventory using bindingResult error.
-
-Also added a check to see if binding result has errors, if so, return (redirect to ) part form. 
 
 
 AddProductController.java -
 
-Added imports for PartServiceImpl and ProductServiceImpl.
-
-In the submitForm function, added a check to see if  product's inventory is less than min inventory, if so, display a message that the
-inventory is below min inventory using bindingResult error, and return product form.
-
-Also added a check to see if product's inventory is greater than max inventory, if so, display a message that the
-inventory is greater than max inventory using bindingResult error and return product form.
-
+Edited the else statement of function submitForm(). Created a variable int userProvidedInventory equal to product's inventory and
+set product's inventory equal to it.
 Updated this to update with the new inventory from the submit form. Removed the lines creating a new product2 by the repo find id of 
 product id, and removed setting product inv to product 2's inventory. Instead, just saved the original (and updated )product to repo.
 
-Added a check to see if product's id is not 0, if so, creat a new product ( product 2) from the product service by the id of product.
+Removed the else statement setting product's inventory to 0 in the case that the id is 0, as we want the product's inventory to be set to 
+what the user enters, even if the id is 0. 
 
-Created a new partservice (partservice1) by context beans.
+Then saved the product to the 'productService' instead of repo, I renamed it.
 
-Created a new variable inventoryDifference which is the difference in inventory between product 1 and 2. Then set the inventory of product2 to product's inventory and saved product2 to the productService (repo).
 
-If the inventory difference is greater than 0, parse the product2's parts and create a variable called partInventory which is equal to to the parsed part's inventory. Then set part's inventory to the partInventory - inventorydifference.
 
-Then saved the parts to the part service.
+EnufPartsValidator.java -
 
-Lastly, saved the product to the productService (repo) and returned the confirmationaddproduct page.
+For the isValid() function:
 
-For function showProductFormForUpdate, created a repo using the context beans productservice.
+Parsed through the newly created product's (myproduct's) parts and created a new int variable newPartInventory equal to the parsed parts (p's) inventory, minus (product's ( from the function parameters ) inventory minus the newly created product (myProduct's) inventory.
 
-For function deleteProduct, created a productService using context beans ProductService.impl
+If newpartInventory is less than the p's min inventory, return false (validator produces an error).
 
-For function associatePart, edited the first else statement to add to product1's parts ( productservice's parts by id). Created a productService using context beans ProductService.impl. Saved to the partservice the part by the id.
-
-For function removePart, edited the attribute adding to be of product instead of product1. Added functionality for the partservice removing product1's part by the id. Added a statement to add attributes to the model for product.
-
-Also added a check to see if binding result has errors, if so, return (redirect to ) part form. 
-
-At the end of the function, added a return ( redirect to ) mainscreen statement.
+If newpartInventory is less than the p's max inventory, return false (validator produces an error).
 
 
 InhousePartForm.html 10:
@@ -267,9 +259,8 @@ Changed action mapping from showFormAddInPart to updateInhousePart.
 
 mainscreen.html:
 
-Added th fields to the thead for min and max inventory.
+Added th fields to the thead for parts for min and max inventory.
 
-For the tr display of the products values, added a th text field for min and max inventory.
 
 
 OutsourcedPartForm.html: 
@@ -277,21 +268,7 @@ OutsourcedPartForm.html:
 Changed action mapping from showFormAddInPart to updateOutsourcedPart.
 
 
-Product.java:
 
-Added variables for max and min inventory, as well as getters and setters for max and min inventory.
-
-In the Product constructor, added arguments for max and min inventory, and this. statements to declare them to max and min inventory.
-
-
-productForm.html:
-
-Added input text fields for min and max inventory.
-
-
-VeloxsDataInitializer.java:
-
-Edited the initialized Product instance to have min and max inventory fields.
 
 
 Note 7, 12:53AM, 9/5/2023:

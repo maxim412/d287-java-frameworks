@@ -49,45 +49,47 @@ public class AddProductController {
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel) {
         theModel.addAttribute("product", product);
 
-        // Check for low inventory
-        if (product.getInv() < product.getMinInventory()) {
-            bindingResult.rejectValue("inv", "error.inv", "Inventory is below the minimum allowed.");
+        if(bindingResult.hasErrors()){
+            ProductService productService = context.getBean(ProductServiceImpl.class);
+            Product product2=productService.findById((int)product.getId());
+            theModel.addAttribute("parts", partService.findAll());
+            List<Part>availParts=new ArrayList<>();
+            for(Part p: partService.findAll()){
+                if(!product2.getParts().contains(p))availParts.add(p);
+            }
+            theModel.addAttribute("availparts",availParts);
+            theModel.addAttribute("assparts",product2.getParts());
+            return "productForm";
         }
+        //       theModel.addAttribute("assparts", assparts);
+        //       this.product=product;
+//        product.getParts().addAll(assparts);
+        else {
+        ProductService productService = context.getBean(ProductServiceImpl.class);
 
-        // Check for high inventory (only if low inventory check passes)
-        if (product.getInv() > product.getMaxInventory()) {
-            bindingResult.rejectValue("inv", "error.inv", "Inventory exceeds the maximum allowed.");
-        }
-
-        // Check if updating product affects part inventory
-        if (product.getId() != 0) {
+        if (product.getId() == 0) {
+            // This is a new product with id 0
+            // Set the inventory based on user input
+            int userProvidedInventory = product.getInv();
+            product.setInv(userProvidedInventory);
+        } else {
+            // This is an existing product
             Product product2 = productService.findById((int) product.getId());
+            PartService partService1 = context.getBean(PartServiceImpl.class);
 
-            // Calculate the updated part inventory based on the product inventory change
-            for (Part part : product2.getParts()) {
-                int updatedPartInventory = part.getInv() - (product2.getInv() - product.getInv());
-
-                // Check if the updated part inventory goes below zero (no minimum inventory set)
-                if (updatedPartInventory < 0) {
-                    bindingResult.rejectValue("inv", "error.inv", "Updating this product would lower part inventory below zero.");
-                    break; // Exit the loop if one part goes below zero
+            if (product.getInv() - product2.getInv() > 0) {
+                for (Part p : product2.getParts()) {
+                    int inv = p.getInv();
+                    p.setInv(inv - (product.getInv() - product2.getInv()));
+                    partService1.save(p);
                 }
             }
         }
 
-        if (bindingResult.hasErrors()) {
-            // Handle error messages and return to the form
-            theModel.addAttribute("parts", partService.findAll());
-            List<Part> availParts = new ArrayList<>();
-            // Add logic to populate availParts
-            theModel.addAttribute("availparts", availParts);
-            theModel.addAttribute("assparts", product.getParts());
-            return "productForm";
-        }
-
+        // Save the product
         productService.save(product);
         return "confirmationaddproduct";
-
+        }
     }
 
 
