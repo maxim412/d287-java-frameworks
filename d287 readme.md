@@ -80,8 +80,6 @@ Then, created a list of the partSet, called sortedParts, then sorted it with Com
 and printed the name, price, and inventory by the product's getter methods.
 
  
-
-
 InhousePart.java:
 
 Added to the constructor for inv, min inventory, and max inventory.
@@ -164,7 +162,7 @@ veloxscomputerdb.mv, application.properties
 
 
 Lines: application.properties - line 6, Part.java 33-37, 47-53, 94-108 VeloxsDataInitalizer.java - 55, 59, partForm.html - 21 -25,
-InhousePartForm.html - 24-28, OutsourcedPartForm.html - 24-28
+InhousePartForm.html - 24-28, OutsourcedPartForm.html - 24-28,  mainscreen.html 96-97,  InhousePartForm.html 10,OutsourcedPartForm.html 10
 
 
 Changes: 
@@ -182,6 +180,16 @@ Part.java - Created variable max and min inventory. Updated the constructor to h
 this. statements to set max and min inventory. Created getters and setters for max and min inventory.
 
 VeloxsDataInitalizer.java - updated the part and multPackPart instance constructors to have min and max inventory fields.
+
+mainscreen.html: Added th fields to the thead for parts for min and max inventory.
+
+InhousePartForm.html:
+
+Changed action mapping from showFormAddInPart to updateInhousePart.
+
+OutsourcedPartForm.html:
+
+Changed action mapping from showFormAddInPart to updateOutsourcedPart.
 
 
 
@@ -201,7 +209,7 @@ File Names: AddInousePartController.java, AddOutsourcedPartController.java, AddP
 
 
 Lines: AddInHousePartController.java 29-53, AddOutsourcedPartController.java 30-54,  AddProductController.java
-52-92, InhousePartForm.html 10, mainscreen.html 96-97, 106-107, OutsourcedPartForm.html 10, EnufPartsValidator.java - 36-49.
+52-92, EnufPartsValidator.java - 36-49.
 
 
 Changes:
@@ -210,10 +218,10 @@ Changes:
 AddInHousePartController.java - changed function 'submitForm' to 'updateInHousePart' and mapping 'showFormAddInPart' to 'updateInHousePart' to not conflict with other
 files.
 
-In the updateInhousePart function, added a check to see if inhoused part's inventory is less than min inventory, if so, display a message that the 
+In the updateInhousePart function, added a check to see if inhouse part's inventory is less than min inventory, if so, display a message that the 
 inventory is below min inventory using bindingResult error.
 
-Also added a check to see if inhoused part's inventory is greater than max inventory, if so, display a message that the
+Also added a check to see if inhouse part's inventory is greater than max inventory, if so, display a message that the
 inventory is greater than max inventory using bindingResult error.
 
 
@@ -229,13 +237,11 @@ inventory is greater than max inventory using bindingResult error.
 
 AddProductController.java -
 
-Edited the else statement of function submitForm(). Created a variable int userProvidedInventory equal to product's inventory and
-set product's inventory equal to it.
-Updated this to update with the new inventory from the submit form. Removed the lines creating a new product2 by the repo find id of 
-product id, and removed setting product inv to product 2's inventory. Instead, just saved the original (and updated )product to repo.
+Edited the else statement of function submitForm() after if(bindingResult.hasErrors(). Created a variable int userProvidedInventory equal to product's inventory and set product's inventory equal to it.
+Updated this to update with the new inventory from the submit form. Removed the lines creating a new product2 by the repo find id of product id, and removed setting product inv to product 2's inventory. 
+Instead, just saved the original (and updated ) product to repo.
 
-Removed the else statement setting product's inventory to 0 in the case that the id is 0, as we want the product's inventory to be set to 
-what the user enters, even if the id is 0. 
+Removed the else statement setting product's inventory to 0 in the case that the id is 0, as we want the product's inventory to be set to what the user enters, even if the id is 0. 
 
 Then saved the product to the 'productService' instead of repo, I renamed it.
 
@@ -245,28 +251,12 @@ EnufPartsValidator.java -
 
 For the isValid() function:
 
-Parsed through the newly created product's (myproduct's) parts and created a new int variable newPartInventory equal to the parsed parts (p's) inventory, minus (product's ( from the function parameters ) inventory minus the newly created product (myProduct's) inventory.
+After the if productid not equal to 0 check , parsed through the newly created product's (myproduct's) parts and created a new int variable newPartInventory equal to the parsed parts (p's) inventory minus (product's ( from the 
+function parameters ) inventory minus the newly created product (myProduct's) inventory.
 
 If newpartInventory is less than the p's min inventory, return false (validator produces an error).
 
 If newpartInventory is less than the p's max inventory, return false (validator produces an error).
-
-
-InhousePartForm.html 10:
-
-Changed action mapping from showFormAddInPart to updateInhousePart.
-
-
-mainscreen.html:
-
-Added th fields to the thead for parts for min and max inventory.
-
-
-
-OutsourcedPartForm.html: 
-
-Changed action mapping from showFormAddInPart to updateOutsourcedPart.
-
 
 
 
